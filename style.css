@@ -1,0 +1,807 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(circle at top, #fff3d6, transparent 40%),
+        linear-gradient(135deg, #fff8ec, #ffe2e8);
+
+    color: #8f1734;
+}
+
+
+/* =========================
+   MAIN HOME
+========================= */
+
+.home {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+    position: relative;
+    z-index: 5;
+}
+
+.small-title {
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: #b33a50;
+    margin-bottom: 12px;
+}
+
+.home h1 {
+    font-size: 55px;
+    font-style: italic;
+    margin-bottom: -5px;
+}
+
+.home h2 {
+    font-size: 70px;
+    font-family: cursive;
+    color: #c5163e;
+
+    text-shadow:
+        0 0 10px rgba(255, 80, 120, 0.25);
+
+    animation: titleGlow 2s infinite alternate;
+}
+
+.subtitle {
+    max-width: 550px;
+    margin: 20px auto;
+
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   RAKHI
+========================= */
+
+.rakhi-animation {
+    width: 430px;
+    height: 180px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    margin: 20px 0;
+}
+
+
+/* Threads */
+
+.rakhi-thread {
+    height: 12px;
+    width: 150px;
+
+    background: repeating-linear-gradient(
+        45deg,
+        #b3123b 0px,
+        #b3123b 10px,
+        #e83d61 10px,
+        #e83d61 20px
+    );
+
+    border-radius: 20px;
+
+    box-shadow: 0 5px 10px rgba(120, 0, 30, 0.2);
+}
+
+.left-thread {
+    transform: rotate(-8deg);
+}
+
+.right-thread {
+    transform: rotate(8deg);
+}
+
+
+/* Rakhi Center */
+
+.rakhi {
+    width: 125px;
+    height: 125px;
+
+    position: relative;
+    z-index: 2;
+
+    animation: rakhiFloat 3s ease-in-out infinite;
+}
+
+
+.rakhi-outer {
+    width: 125px;
+    height: 125px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(circle,
+        #fff6a8 0%,
+        #ffd447 25%,
+        #e79b14 55%,
+        #b96700 100%);
+
+    border: 5px solid #ffd76a;
+
+    box-shadow:
+        0 0 15px #ffd85e,
+        0 0 35px rgba(255, 190, 40, 0.7),
+        inset 0 0 15px #fff;
+}
+
+
+.rakhi-middle {
+    width: 80px;
+    height: 80px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+        #ff7b94,
+        #e5164c 55%,
+        #a8002e);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 5px solid #ffe27d;
+
+    box-shadow:
+        0 0 15px rgba(255, 80, 120, 0.8);
+}
+
+
+.rakhi-center {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    background: #fff2b8;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 24px;
+
+    box-shadow: 0 0 12px white;
+
+    animation: heartBeat 1.5s infinite;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.main-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 14px 30px;
+
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #b80035,
+        #ed2858
+    );
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 17px;
+
+    border: 2px solid white;
+
+    box-shadow:
+        0 8px 20px rgba(150, 0, 50, 0.25);
+
+    transition: 0.3s;
+
+    cursor: pointer;
+}
+
+.main-btn:hover {
+    transform: translateY(-5px) scale(1.03);
+
+    box-shadow:
+        0 12px 30px rgba(150, 0, 50, 0.4);
+}
+
+.main-btn span {
+    font-size: 22px;
+}
+
+
+/* =========================
+   FALLING PETALS
+========================= */
+
+.petal {
+    position: fixed;
+
+    top: -30px;
+
+    width: 15px;
+    height: 22px;
+
+    background: #f05a7d;
+
+    border-radius: 100% 0 100% 0;
+
+    opacity: 0.7;
+
+    animation: fall linear forwards;
+
+    z-index: 1;
+}
+
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.heart {
+    position: fixed;
+
+    bottom: -30px;
+
+    color: #ef3f67;
+
+    font-size: 20px;
+
+    animation: heartFloat linear forwards;
+
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   MESSAGE PAGE
+========================= */
+
+.message-page {
+    min-height: 100vh;
+}
+
+.message-container {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+    position: relative;
+    z-index: 5;
+}
+
+.message-container h1 {
+    font-size: 48px;
+    margin-bottom: 30px;
+}
+
+.sister-card {
+    max-width: 900px;
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 35px;
+
+    background: rgba(255, 255, 255, 0.7);
+
+    padding: 30px;
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 15px 50px rgba(130, 20, 50, 0.15);
+
+    backdrop-filter: blur(10px);
+
+    margin-bottom: 30px;
+}
+
+
+/* Sister Photo */
+
+.photo-container {
+    width: 330px;
+    height: 330px;
+
+    flex-shrink: 0;
+
+    padding: 8px;
+
+    border-radius: 25px;
+
+    background: linear-gradient(
+        135deg,
+        #ffd45e,
+        #df1748
+    );
+
+    transform: rotate(-2deg);
+}
+
+.photo-container img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 20px;
+}
+
+
+/* Message */
+
+.message-content {
+    text-align: left;
+}
+
+.message-content h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.message-content p {
+    font-family: Arial, sans-serif;
+
+    font-size: 17px;
+
+    line-height: 1.7;
+
+    margin-bottom: 15px;
+
+    color: #632236;
+}
+
+.special-line {
+    font-weight: bold;
+
+    color: #c5163e !important;
+}
+
+.message-content h3 {
+    font-size: 22px;
+
+    margin-top: 20px;
+}
+
+
+/* =========================
+   SURPRISE PAGE
+========================= */
+
+.surprise-page {
+    background:
+        radial-gradient(
+            circle at center,
+            #4c1531,
+            #160716
+        );
+
+    color: white;
+}
+
+.surprise-container {
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+    position: relative;
+
+    z-index: 5;
+}
+
+.surprise-container h1 {
+    font-size: 55px;
+
+    color: #ffd96b;
+
+    margin-bottom: 20px;
+}
+
+
+/* Big Rakhi */
+
+.big-rakhi {
+    width: 170px;
+    height: 170px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-bottom: 20px;
+
+    animation: rakhiFloat 3s infinite;
+}
+
+.rakhi-circle {
+    width: 150px;
+    height: 150px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #fff5a8,
+            #ffbe26,
+            #d46c00
+        );
+
+    border: 7px solid #ffe27a;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-shadow:
+        0 0 25px #ffca4d,
+        0 0 60px rgba(255, 170, 30, 0.6);
+}
+
+.rakhi-gem {
+    width: 75px;
+    height: 75px;
+
+    border-radius: 50%;
+
+    background: #d9164c;
+
+    border: 6px solid #fff0a2;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 30px;
+
+    box-shadow: 0 0 20px #ff5c7d;
+}
+
+
+/* =========================
+   GIFT
+========================= */
+
+.gift-area {
+    height: 150px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+.gift {
+    width: 130px;
+    height: 100px;
+
+    position: relative;
+
+    cursor: pointer;
+}
+
+.gift-box {
+    position: absolute;
+
+    bottom: 0;
+
+    width: 130px;
+    height: 80px;
+
+    background: linear-gradient(
+        135deg,
+        #d81747,
+        #ff426d
+    );
+
+    border-radius: 5px;
+
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.gift-lid {
+    position: absolute;
+
+    top: 10px;
+
+    left: -5px;
+
+    width: 140px;
+    height: 25px;
+
+    background: #f22e5c;
+
+    border-radius: 5px;
+
+    z-index: 2;
+
+    transition: 0.7s;
+}
+
+.gift-ribbon {
+    position: absolute;
+
+    background: #ffd84e;
+
+    z-index: 3;
+}
+
+.vertical {
+    width: 20px;
+    height: 80px;
+
+    left: 55px;
+}
+
+.horizontal {
+    width: 130px;
+    height: 15px;
+
+    top: 35px;
+}
+
+.gift-bow {
+    position: absolute;
+
+    top: -20px;
+
+    left: 42px;
+
+    font-size: 45px;
+
+    z-index: 5;
+}
+
+.gift.open .gift-lid {
+    transform: translateY(-70px) rotate(-10deg);
+}
+
+
+/* Final Message */
+
+.final-message {
+    display: none;
+
+    max-width: 600px;
+
+    margin-top: 20px;
+
+    animation: messageAppear 1s ease;
+}
+
+.final-message h2 {
+    color: #ffd75a;
+
+    font-size: 35px;
+
+    margin-bottom: 15px;
+}
+
+.final-message p {
+    font-family: Arial, sans-serif;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+
+    margin-bottom: 15px;
+}
+
+.big-love {
+    color: #ff91a8;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes rakhiFloat {
+
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(3deg);
+    }
+}
+
+
+@keyframes heartBeat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+
+@keyframes titleGlow {
+
+    from {
+        text-shadow:
+            0 0 5px rgba(255, 50, 100, 0.2);
+    }
+
+    to {
+        text-shadow:
+            0 0 25px rgba(255, 50, 100, 0.5);
+    }
+}
+
+
+@keyframes fall {
+
+    from {
+        transform:
+            translateY(-50px)
+            rotate(0deg);
+    }
+
+    to {
+        transform:
+            translateY(110vh)
+            translateX(100px)
+            rotate(360deg);
+    }
+}
+
+
+@keyframes heartFloat {
+
+    from {
+        transform:
+            translateY(0)
+            scale(1);
+
+        opacity: 0.8;
+    }
+
+    to {
+        transform:
+            translateY(-110vh)
+            scale(1.5);
+
+        opacity: 0;
+    }
+}
+
+
+@keyframes messageAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    .home h1 {
+        font-size: 40px;
+    }
+
+    .home h2 {
+        font-size: 48px;
+    }
+
+    .rakhi-animation {
+        width: 330px;
+    }
+
+    .rakhi-thread {
+        width: 90px;
+    }
+
+    .sister-card {
+        flex-direction: column;
+    }
+
+    .photo-container {
+        width: 260px;
+        height: 260px;
+    }
+
+    .message-content {
+        text-align: center;
+    }
+
+    .message-container h1 {
+        font-size: 38px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+    }
+
+    .main-btn {
+        font-size: 15px;
+        padding: 13px 22px;
+    }
+}
